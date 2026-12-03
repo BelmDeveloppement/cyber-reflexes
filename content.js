@@ -22,6 +22,8 @@
     options: O(["L'hameçonnage", "Le rançongiciel", "La fraude au virement", "Les violations de données"]) });
   add({ id: "F3", bloc: "B1", titre: "Vrai ou faux ?", type: "form", but: "Éliminer quatre idées reçues qui font baisser la garde.", enonce: "Pour chaque affirmation, dites si elle est vraie ou fausse.",
     champs: [{ id: "a", l: "Un message sans faute d'orthographe est forcément légitime.", o: YN }, { id: "b", l: "Le nom affiché d'un expéditeur prouve son identité.", o: YN }, { id: "c", l: "Avant de payer sur un nouveau RIB, on appelle le fournisseur sur un numéro déjà connu.", o: YN }, { id: "d", l: "Après un clic par erreur, mieux vaut attendre pour voir si quelque chose se passe.", o: YN }] });
+  add({ id: "F4", bloc: "B1", titre: "Panorama ANSSI 2025 : qui est le plus visé ?", type: "single", but: "Situer le risque au bon niveau : ce ne sont pas toujours les grandes entreprises industrielles qui concentrent le plus d'événements.", enonce: "Selon le Panorama de la cybermenace 2025 de l'ANSSI, quel secteur concentre la plus grande part des événements de sécurité traités par l'Agence ?",
+    options: O(["L'éducation et la recherche (34 %)", "Les ministères et collectivités (24 %)", "La santé (10 %)", "Les télécommunications (9 %)"]) });
 
   // ───────── Bloc 2 · Phishing sous toutes ses formes (cartes fictives)
   function carte(id, titre, canal, de, objet, corps, extra, ind, act) {
@@ -90,6 +92,8 @@
     options: O(["Contre-appel obligatoire sur un numéro déjà connu, jamais celui fourni par le message ou la visio", "Double validation hiérarchique : Un virement sensible exige deux personnes distinctes (séparation des tâches)", "Vigilance renforcée sur les visios et messages Teams/WhatsApp pressants : Un visage ou une voix familiers ne suffisent plus à authentifier", "Faire confiance à la qualité de l'image ou du son pour distinguer un deepfake", "Exécuter d'abord, vérifier ensuite si le montant est inhabituel"]) });
   add({ id: "C4", bloc: "B4", titre: "Colonial Pipeline (2021) : Une entreprise criminelle, pas un pirate isolé", type: "single", but: "Comprendre l'économie du rançongiciel-service (RaaS) et la double extorsion pour mieux évaluer le risque.", enonce: "DarkSide, le groupe derrière l'attaque, louait son rançongiciel à des « affiliés » qui menaient les attaques et lui reversaient une commission ; avant de chiffrer les postes, les affiliés avaient aussi copié des données de l'entreprise. Quelle affirmation décrit le mieux ce fonctionnement ?",
     options: O(["C'est une double extorsion : Payer pour déchiffrer ne garantit pas que les données volées ne seront pas publiées", "Le rançongiciel-service (RaaS) signifie que l'auteur du logiciel et l'attaquant qui l'utilise sont forcément la même personne", "Une fois la rançon payée, la remise en service est immédiate et sans frais supplémentaires", "Ce modèle a disparu depuis 2021 et ne concerne plus les PME aujourd'hui"]) });
+  add({ id: "C5", bloc: "B4", titre: "Un atelier de production, une cible à part", type: "single", but: "Comprendre pourquoi les équipements industriels (OT) ne se protègent pas comme un simple poste de bureau.", enonce: "Colonial Pipeline a dû stopper son pipeline par précaution, alors que le rançongiciel n'avait touché que les systèmes de gestion (IT), pas directement les automates de pompage (OT, Operational Technology). Le Panorama de la cybermenace 2025 de l'ANSSI confirme que les infrastructures critiques (énergie, télécoms) restent des cibles privilégiées, souvent via des équipements de périphérie de réseau mal corrigés. Pour un atelier industriel, quelle affirmation est juste ?",
+    options: O(["La priorité va à la continuité de la production (disponibilité) avant la confidentialité, ce qui limite les arrêts et les correctifs possibles sur les automates", "Les équipements industriels sont toujours isolés d'internet et donc protégés par défaut", "Un automate ou une passerelle industrielle se met à jour aussi facilement qu'un ordinateur de bureau", "Couper le système de gestion (IT) suffit toujours à garantir que la production (OT) continue normalement"]) });
 
   // ───────── Bloc 6 · Bilan (sondages)
   // ───────── Bloc 5 · Boîte à outils (alimente le compte collectif)
@@ -150,6 +154,8 @@
     options: O(["Ne pas cliquer, appeler le partenaire au numéro de votre base", "Signer tout de suite, le partenaire est connu", "Transférer le message à un collègue pour qu'il signe", "Répondre au message pour demander un délai"]) });
   add({ id: "M2", bloc: "B7", titre: "La fausse subvention (à valider avec Mélia)", type: "single", but: "Se méfier d'une aide annoncée qui réclame de l'argent d'abord.", enonce: "Situation fictive. Un message se présentant comme un organisme de soutien à l'innovation annonce une subvention accordée, et demande des « frais de dossier » et votre RIB sous 48 heures. Que faites-vous ?",
     options: O(["Payer les frais, une subvention vaut bien cela", "Chercher l'organisme sur son site officiel et appeler son numéro public", "Envoyer le RIB seul, sans payer", "Répondre pour demander plus de détails"]) });
+  add({ id: "M3", bloc: "B7", titre: "Ce que révèle l'audit, au-delà de melia.green", type: "form", sondage: true, but: "Passer du relevé technique d'un seul domaine à une grille transposable à n'importe quelle entreprise.", enonce: "Reprenez les résultats de l'audit passif et actif de melia.green vus en ouverture de séance. Pour chaque point, dites s'il s'agit à vos yeux d'un point fort ou d'un point à améliorer, pour Mélia comme pour toute entreprise.",
+    champs: [{ id: "a", l: "Authentification de la messagerie (SPF, DKIM, DMARC)", o: [{ id: "f", t: "Point fort" }, { id: "a", t: "À améliorer" }, { id: "d", t: "Je ne sais pas" }] }, { id: "b", l: "Configuration DNS (CAA, MTA-STS, hébergeur)", o: [{ id: "f", t: "Point fort" }, { id: "a", t: "À améliorer" }, { id: "d", t: "Je ne sais pas" }] }, { id: "c", l: "Certificat et chiffrement du site (SSL Labs)", o: [{ id: "f", t: "Point fort" }, { id: "a", t: "À améliorer" }, { id: "d", t: "Je ne sais pas" }] }, { id: "d", l: "En-têtes de sécurité du site (MDN Observatory)", o: [{ id: "f", t: "Point fort" }, { id: "a", t: "À améliorer" }, { id: "d", t: "Je ne sais pas" }] }] });
 
   g.CR = {
     numero: 23, titre: "Réflexes", sousTitre: "Lundi chez Granuval", adresse: "https://belmdeveloppement.github.io/cyber-reflexes/", sid: "MELIA7K3Q9X", prefixe: "ac",
@@ -178,18 +184,18 @@
     // Numérotation séquentielle des questions AU SEIN de Jeu 23 (règle 20 du projet), dans l'ordre réel
     // de passage en séance (ordre du support PowerPoint / deck, pas l'ordre d'écriture dans ce fichier).
     // Jeu 23 reste « Jeu 23 » (numéro du jeu, inchangé) ; seule la question affichée est 1, 2, 3…
-    ordreQuestions: ["O1", "O2", "AU1", "AU2", "AU2b", "AU3", "AU4", "AU6", "AU5", "F1", "F2", "F3",
+    ordreQuestions: ["O1", "O2", "AU1", "AU2", "AU2b", "AU3", "AU4", "AU6", "AU5", "F1", "F2", "F3", "F4",
       "OS1", "OS2", "OS3", "OS4", "P1", "P6", "L1", "R1", "P2", "P3", "P4", "P5", "P7", "P8", "H1",
-      "Q1", "Q2", "Q3", "Q4", "Q5", "Q6", "Q7", "Q8", "C1", "C2", "C3", "C4",
+      "Q1", "Q2", "Q3", "Q4", "Q5", "Q6", "Q7", "Q8", "C1", "C2", "C3", "C4", "C5",
       "S1", "S2", "S3", "S4", "S5", "S6", "S7", "S8",
       "Z1", "T1", "D1", "Z2", "Z3",
       "S1b", "S2b", "S3b", "S4b", "S5b", "S6b", "S7b", "S8b",
-      "M1", "M2"],
+      "M1", "M2", "M3"],
     numeroQuestion: function (id) { var i = g.CR.ordreQuestions.indexOf(id); return i < 0 ? null : i + 1; }
   };
   g.CR.tasks.forEach(function (t) { if (t.id === "P6") t.carte.pj = "RIB_nouveau.pdf"; if (t.id === "P8") t.carte.pj = "facture_2026-1142.pdf"; });
-  var CODE = { O1:"C",O2:"C",F1:"C",F2:"C",F3:"C",P1:"R",P2:"R",P3:"R",P4:"R",P5:"R",P6:"V",P7:"R",P8:"V",L1:"R",H1:"V",R1:"I",Q1:"A",Q2:"A",Q3:"P",Q4:"P",Q5:"P",Q6:"R",Q7:"P",Q8:"P",C1:"I",C2:"V",C3:"V",C4:"I",
-    AU1:"V",AU2:"V",AU3:"V",AU4:"V",AU5:"P",AU6:"V",S1:"R",S2:"R",S3:"P",S4:"V",S5:"A",S6:"V",S7:"I",S8:"I",S1b:"R",S2b:"R",S3b:"P",S4b:"V",S5b:"A",S6b:"V",S7b:"I",S8b:"I",M1:"V",M2:"V",T1:"C",D1:"C",Z1:"C",Z2:"C",Z3:"C" };
+  var CODE = { O1:"C",O2:"C",F1:"C",F2:"C",F3:"C",F4:"C",P1:"R",P2:"R",P3:"R",P4:"R",P5:"R",P6:"V",P7:"R",P8:"V",L1:"R",H1:"V",R1:"I",Q1:"A",Q2:"A",Q3:"P",Q4:"P",Q5:"P",Q6:"R",Q7:"P",Q8:"P",C1:"I",C2:"V",C3:"V",C4:"I",C5:"I",
+    AU1:"V",AU2:"V",AU3:"V",AU4:"V",AU5:"P",AU6:"V",S1:"R",S2:"R",S3:"P",S4:"V",S5:"A",S6:"V",S7:"I",S8:"I",S1b:"R",S2b:"R",S3b:"P",S4b:"V",S5b:"A",S6b:"V",S7b:"I",S8b:"I",M1:"V",M2:"V",M3:"C",T1:"C",D1:"C",Z1:"C",Z2:"C",Z3:"C" };
   var IMP = {
     S1: ["Le fournisseur rappelle : Il n'a rien envoyé et demande si vous avez cliqué.", "Que lui répondez-vous, et qui prévenez-vous ensuite ?"],
     S2: ["Le téléphone sonne de nouveau : Le même numéro rappelle, plus pressant.", "Comment gardez-vous votre calme, et que dites-vous ?"],
