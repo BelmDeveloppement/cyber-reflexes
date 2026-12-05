@@ -22,7 +22,7 @@
   function unlockPack(code) {
     var norm = String(code || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
     if (!window.crypto || !crypto.subtle) return Promise.reject(new Error("nocrypto"));
-    return fetch("audit-melia.enc.json", { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error("fetch"); return r.json(); }).then(function (p) {
+    return fetch("bundle-audit.enc.json", { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error("fetch"); return r.json(); }).then(function (p) {
       return crypto.subtle.importKey("raw", new TextEncoder().encode(norm), "PBKDF2", false, ["deriveKey"]).then(function (km) {
         return crypto.subtle.deriveKey({ name: "PBKDF2", salt: b64(p.salt), iterations: p.it, hash: "SHA-256" }, km, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
       }).then(function (k) { return crypto.subtle.decrypt({ name: "AES-GCM", iv: b64(p.iv) }, k, b64(p.ct)); });
@@ -38,7 +38,7 @@
     var inp = h("input", { type: "text", placeholder: "XXXXX-XXXXX", autocomplete: "off", autocapitalize: "characters", spellcheck: "false", "aria-label": "Code audit" }), msg = h("p", { class: "small", role: "status" }), b = h("button", { class: "pri" }, "Déverrouiller l'audit");
     function go() { msg.textContent = "Vérification…"; unlockPack(inp.value).then(function () { try { sessionStorage.setItem("cr_ac", inp.value.trim()); } catch (e) {} location.reload(); }, function (e) { msg.textContent = e && e.message === "nocrypto" ? "Ce navigateur ne permet pas le déchiffrement (il faut une page https)." : "Code incorrect ou relevé indisponible. Redemandez le code à l'animateur."; }); }
     b.onclick = go; inp.onkeydown = function (e) { if (e.key === "Enter") go(); };
-    return h("div", { class: "card" }, h("h3", {}, "🔒 Relevé de l'audit verrouillé"), h("p", {}, why || "Le relevé de l'audit de melia.green n'est pas public. L'animateur donne le code à l'oral ou dans le chat Teams, au moment de l'audit."), h("p", {}, inp, " ", b), msg);
+    return h("div", { class: "card" }, h("h3", {}, "🔒 Relevé de l'audit verrouillé"), h("p", {}, why || "Le relevé de l'audit de granuval.example n'est pas public. L'animateur donne le code à l'oral ou dans le chat Teams, au moment de l'audit."), h("p", {}, inp, " ", b), msg);
   }
   function lockBtn() { return h("button", { class: "tb", onclick: lockPack }, "Verrouiller"); }
 
@@ -294,7 +294,7 @@
       var intro = !mq && !m2;
       (function step() {
         clear(main);
-        if (intro) { main.appendChild(h("h1", {}, "D'abord, lisez le relevé de l'audit")); main.appendChild(h("p", {}, "Les premières questions s'appuient sur ce relevé réel de melia.green. Parcourez les onglets, puis commencez.")); var go0 = function () { intro = false; step(); window.scrollTo(0, 0); }; main.appendChild(AuditLaunch()); main.appendChild(h("p", {}, h("button", { class: "pri", onclick: go0 }, window.AUDIT ? "Commencer les questions" : "Passer sans l'audit"))); return; }
+        if (intro) { main.appendChild(h("h1", {}, "D'abord, lisez le relevé de l'audit")); main.appendChild(h("p", {}, "Les premières questions s'appuient sur ce relevé réel de granuval.example. Parcourez les onglets, puis commencez.")); var go0 = function () { intro = false; step(); window.scrollTo(0, 0); }; main.appendChild(AuditLaunch()); main.appendChild(h("p", {}, h("button", { class: "pri", onclick: go0 }, window.AUDIT ? "Commencer les questions" : "Passer sans l'audit"))); return; }
         if (i >= list.length) {
           main.appendChild(h("h1", {}, "Terminé : " + total + " / " + scored * 3 + " points"));
           var bc = byCodeOf(ent), box = h("div", { class: "card" }, h("h3", {}, "Vos points par compétence"));
@@ -385,8 +385,8 @@
     root.appendChild(h("div", { class: "bar" }, h("b", {}, "Jeu 23 · Règles"), h("a", { href: "#/" }, "Accueil")));
     root.appendChild(h("main", {}, reglesBody(), h("p", {}, h("a", { href: "#/" }, "Retour"))));
   }
-  // ───────── Boîte à outils web : outils passifs d'abord, outils actifs verrouillés tant que l'accord de Mélia n'est pas obtenu
-  var DOMS = [{ id: "example.com", n: "example.com (démonstration, domaine réservé à la documentation)", melia: false }, { id: "melia.green", n: "melia.green (nécessite l'accord de Mélia)", melia: true }];
+  // ───────── Boîte à outils web : outils passifs d'abord, outils actifs verrouillés tant que l'accord de Granuval n'est pas obtenu
+  var DOMS = [{ id: "example.com", n: "example.com (démonstration, domaine réservé à la documentation)", client: false }, { id: "granuval.example", n: "granuval.example (nécessite l'accord de Granuval)", client: true }];
   var OUTILS = [
     { id: "crt", k: "p", n: "crt.sh : certificats émis", u: function (d) { return "https://crt.sh/?q=" + encodeURIComponent("%." + d); }, lire: "La liste des certificats publics émis pour le domaine. Cherchez les noms inattendus (sous-domaines oubliés, tests) et les dates : un sous-domaine que personne ne connaît est un point d'attention." },
     { id: "dns", k: "p", n: "DNS public (Google) : enregistrements TXT", u: function (d) { return "https://dns.google/resolve?name=" + encodeURIComponent(d) + "&type=TXT"; }, lire: "Cherchez une ligne commençant par v=spf1 (qui a le droit d'envoyer des e-mails au nom du domaine). Pas de ligne : n'importe qui peut plus facilement se faire passer pour le domaine." },
@@ -402,16 +402,16 @@
   function viewOutils() {
     root.appendChild(h("div", { class: "bar" }, h("b", {}, "Jeu 23 · Boîte à outils web"), h("a", { href: "#/" }, "Accueil")));
     var main = h("main"); root.appendChild(main);
-    var dom = DOMS[0].id, accord = lsGet("cr_accord_melia", false), box = h("div");
+    var dom = DOMS[0].id, accord = lsGet("cr_accord_granuval", false), box = h("div");
     function draw() {
       clear(box); var d = DOMS.filter(function (x) { return x.id === dom; })[0];
-      var sel = h("select", { "aria-label": "Domaine à examiner", onchange: function (e) { dom = e.target.value; draw(); } }); DOMS.forEach(function (x) { var o = h("option", { value: x.id }, x.n); if (x.melia && !accord) o.disabled = true; if (x.id === dom) o.selected = true; sel.appendChild(o); });
-      box.appendChild(h("div", { class: "card" }, h("h3", {}, "Domaine"), h("p", {}, sel), h("label", { class: "small" }, h("input", { type: "checkbox", checked: accord ? true : false, onchange: function (e) { accord = e.target.checked; lsSet("cr_accord_melia", accord); if (!accord && DOMS.filter(function (x) { return x.id === dom; })[0].melia) dom = DOMS[0].id; draw(); } }), " Animateur : l'accord de Mélia a été obtenu (analyse de melia.green et outils actifs)"), h("p", { class: "small" }, "Sans cet accord : seul example.com est analysable. Aucune donnée personnelle n'est transmise par cette page ; les outils s'ouvrent dans un nouvel onglet.")));
+      var sel = h("select", { "aria-label": "Domaine à examiner", onchange: function (e) { dom = e.target.value; draw(); } }); DOMS.forEach(function (x) { var o = h("option", { value: x.id }, x.n); if (x.client && !accord) o.disabled = true; if (x.id === dom) o.selected = true; sel.appendChild(o); });
+      box.appendChild(h("div", { class: "card" }, h("h3", {}, "Domaine"), h("p", {}, sel), h("label", { class: "small" }, h("input", { type: "checkbox", checked: accord ? true : false, onchange: function (e) { accord = e.target.checked; lsSet("cr_accord_granuval", accord); if (!accord && DOMS.filter(function (x) { return x.id === dom; })[0].client) dom = DOMS[0].id; draw(); } }), " Animateur : l'accord de Granuval a été obtenu (analyse de granuval.example et outils actifs)"), h("p", { class: "small" }, "Sans cet accord : seul example.com est analysable. Aucune donnée personnelle n'est transmise par cette page ; les outils s'ouvrent dans un nouvel onglet.")));
       [["p", "Outils passifs : ils lisent des données déjà publiques", "Aucune requête n'est envoyée au site examiné par vous."], ["a", "Outils actifs : ils interrogent le site lui-même", "Ils envoient des requêtes au serveur examiné. À n'utiliser que sur un domaine dont le propriétaire a donné son accord (ou sur example.com en démonstration)."]].forEach(function (g) {
         var card = h("div", { class: "card" }, h("h3", {}, g[1]), h("p", { class: "small" }, g[2]));
         OUTILS.filter(function (o) { return o.k === g[0]; }).forEach(function (o) {
-          var bloque = o.k === "a" && d.melia && !accord;
-          card.appendChild(h("div", { class: "row neu" }, h("b", {}, o.n), h("p", { class: "small" }, h("b", {}, "Que lire ? "), o.lire), bloque ? h("p", { class: "small" }, "🔒 Verrouillé : accord de Mélia requis.") : h("a", { class: "btn pri", href: o.u(dom), target: "_blank", rel: "noopener noreferrer" }, "Ouvrir pour " + (o.seul ? "mon adresse" : dom))));
+          var bloque = o.k === "a" && d.client && !accord;
+          card.appendChild(h("div", { class: "row neu" }, h("b", {}, o.n), h("p", { class: "small" }, h("b", {}, "Que lire ? "), o.lire), bloque ? h("p", { class: "small" }, "🔒 Verrouillé : accord de Granuval requis.") : h("a", { class: "btn pri", href: o.u(dom), target: "_blank", rel: "noopener noreferrer" }, "Ouvrir pour " + (o.seul ? "mon adresse" : dom))));
         });
         box.appendChild(card);
       });
@@ -423,10 +423,10 @@
   var launched = false, launchTab = null;
   function AuditLaunch() {
     var box = h("div", { class: "card" });
-    if (!window.AUDIT) { box.appendChild(h("h2", {}, "🔎 Lancer l'audit de melia.green")); box.appendChild(unlockCard()); return box; }
+    if (!window.AUDIT) { box.appendChild(h("h2", {}, "🔎 Lancer l'audit de granuval.example")); box.appendChild(unlockCard()); return box; }
     if (launched || launchTab) { box.appendChild(AuditView(launchTab)); box.appendChild(h("p", {}, lockBtn())); return box; }
-    box.appendChild(h("h2", {}, "🔎 Audit de melia.green"));
-    box.appendChild(h("p", {}, "Contrôles passifs et actifs, réalisés avec l'accord de Mélia. Lancez l'audit : les résultats s'affichent à la fin."));
+    box.appendChild(h("h2", {}, "🔎 Audit de granuval.example"));
+    box.appendChild(h("p", {}, "Contrôles passifs et actifs, réalisés avec l'accord de Granuval. Lancez l'audit : les résultats s'affichent à la fin."));
     var list = h("ul", { class: "small", "aria-live": "polite" }), go = h("button", { class: "pri" }, "▶ Lancer l'audit");
     var steps = ["Messagerie : SPF, DKIM, DMARC", "DNS : CAA, MTA-STS, hébergeur", "Certificat et chiffrement (SSL Labs)", "En-têtes de sécurité du site (MDN Observatory)", "Synthèse et plan d'action"];
     go.onclick = function () { go.disabled = true; var i = 0; (function nx() { if (i < steps.length) { list.appendChild(h("li", {}, "✓ " + steps[i])); i++; setTimeout(nx, 700); } else { launched = true; clear(box); box.appendChild(h("h2", {}, "🔎 Résultats de l'audit")); box.appendChild(AuditView()); box.appendChild(h("p", {}, lockBtn())); } })(); };
@@ -435,7 +435,7 @@
   function viewAudit() {
     var qm = /[#?&]tab=([^&]+)/.exec(location.hash); if (qm) launchTab = decodeURIComponent(qm[1]);
     root.appendChild(h("div", { class: "bar" }, h("b", {}, "Jeu 23 · Relevé de l'audit"), h("a", { href: "#/" }, "Accueil")));
-    root.appendChild(h("main", { class: "wide" }, h("h1", {}, "Audit en direct de melia.green"), AuditLaunch(), h("p", {}, h("button", { onclick: function () { openAudit("osyn"); } }, "🔎 Repérage public (OSINT)"))));
+    root.appendChild(h("main", { class: "wide" }, h("h1", {}, "Audit en direct de granuval.example"), AuditLaunch(), h("p", {}, h("button", { onclick: function () { openAudit("osyn"); } }, "🔎 Repérage public (OSINT)"))));
   }
   function openAudit(tab) { var url = location.href.split("#")[0] + "#/audit" + (typeof tab === "string" ? "?tab=" + encodeURIComponent(tab) : ""); window.open(url, "_blank"); }
   // ───────── Code animateur : protège la tour et l'écran projeté (empreinte PBKDF2 dans animateur.json, jamais le code)
@@ -470,7 +470,7 @@
     loadKeys().then(function () { draw(); window.addEventListener("storage", draw); setInterval(draw, 1500); });
   }
   function viewHome() {
-    root.appendChild(h("main", {}, h("h1", {}, "Jeu 23 · " + C.titre), h("p", {}, "Cybersécurité du quotidien : phishing, urgences, bons réflexes. " + C.sousTitre + "."), h("div", { class: "card" }, h("p", {}, h("a", { class: "btn pri", href: "#/j" }, "Je rejoins la séance depuis mon PC")), h("p", { class: "small" }, "PC d\u0027abord. Le téléphone ne sert qu\u0027en secours."), h("p", {}, h("a", { class: "btn", href: "#/solo" }, "M'entraîner seul(e)")), h("p", {}, h("a", { class: "btn", href: "#/regles" }, "Règles du jeu")), h("p", {}, h("a", { class: "btn", href: "#/audit" }, "Relevé de l'audit de melia.green")), h("p", {}, h("a", { class: "btn", href: "#/outils" }, "Boîte à outils web"))), h("p", { class: "small" }, "Animateur : ", h("a", { href: "#/tour" }, "ouvrir la tour de contrôle"), " · © 2026 SAS BELM DEVELOPPEMENT. Tous droits réservés.")));
+    root.appendChild(h("main", {}, h("h1", {}, "Jeu 23 · " + C.titre), h("p", {}, "Cybersécurité du quotidien : phishing, urgences, bons réflexes. " + C.sousTitre + "."), h("div", { class: "card" }, h("p", {}, h("a", { class: "btn pri", href: "#/j" }, "Je rejoins la séance depuis mon PC")), h("p", { class: "small" }, "PC d\u0027abord. Le téléphone ne sert qu\u0027en secours."), h("p", {}, h("a", { class: "btn", href: "#/solo" }, "M'entraîner seul(e)")), h("p", {}, h("a", { class: "btn", href: "#/regles" }, "Règles du jeu")), h("p", {}, h("a", { class: "btn", href: "#/audit" }, "Relevé de l'audit de granuval.example")), h("p", {}, h("a", { class: "btn", href: "#/outils" }, "Boîte à outils web"))), h("p", { class: "small" }, "Animateur : ", h("a", { href: "#/tour" }, "ouvrir la tour de contrôle"), " · © 2026 SAS BELM DEVELOPPEMENT. Tous droits réservés.")));
   }
   // ───────── Configuration de séance (durée variable, 3h à 7h) : ?config=<nom> charge sessions/<nom>.json
   // Sans ce paramètre, comportement inchangé (toutes les tâches restent présentes, comme avant cette fonctionnalité).

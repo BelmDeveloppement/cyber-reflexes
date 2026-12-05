@@ -77,11 +77,11 @@ const q = "?s=" + SID + "&relay=" + encodeURIComponent(RLY);
   const solo = await mk("solo"); await solo.goto(ORI + "/index.html#/solo?q=F1"); await solo.waitForSelector("text=/Question [0-9]+ \\//", { timeout: 10000 }); ok(true, "mode solo démarré");
   await solo.waitForSelector("ol.ol"); await solo.click("text=Valider"); await solo.waitForSelector("text=À retenir"); ok(true, "mode solo : correction affichée");
   const ou = await mk("outils"); await ou.goto(ORI + "/index.html#/outils"); await ou.waitForSelector("text=Outils passifs");
-  ok(await ou.$eval("option[value='melia.green']", (o) => o.disabled), "outils : melia.green verrouillé sans accord");
+  ok(await ou.$eval("option[value='granuval.example']", (o) => o.disabled), "outils : granuval.example verrouillé sans accord");
   await ou.selectOption("select", "example.com"); ok((await ou.$$("a:has-text('Ouvrir pour')")).length === 10, "outils : 10 liens avec example.com (actifs permis en démonstration)");
-  await ou.check("input[type=checkbox]"); await ou.selectOption("select", "melia.green"); ok((await ou.$$("a:has-text('Ouvrir pour')")).length === 10, "outils : accord coché, melia.green analysable");
+  await ou.check("input[type=checkbox]"); await ou.selectOption("select", "granuval.example"); ok((await ou.$$("a:has-text('Ouvrir pour')")).length === 10, "outils : accord coché, granuval.example analysable");
   await ou.uncheck("input[type=checkbox]"); ok((await ou.textContent("body")).includes("example.com (démonstration"), "outils : retour sur example.com sans accord");
-  await ou.check("input[type=checkbox]"); await ou.selectOption("select", "melia.green"); ok((await ou.$$("a[href*='ssllabs']")).length === 1 && (await ou.$eval("a[href*='ssllabs']", (a) => a.href)).includes("hideResults=on"), "outils : SSL Labs avec résultats masqués");
+  await ou.check("input[type=checkbox]"); await ou.selectOption("select", "granuval.example"); ok((await ou.$$("a[href*='ssllabs']")).length === 1 && (await ou.$eval("a[href*='ssllabs']", (a) => a.href)).includes("hideResults=on"), "outils : SSL Labs avec résultats masqués");
   const au = await mk("audit"); await au.goto(ORI + "/index.html#/audit"); await au.click("button:has-text(\"Lancer l'audit\")"); await au.waitForSelector("text=Résultats de l'audit", { timeout: 8000 }); ok((await au.textContent("body")).includes("DMARC") && (await au.textContent("body")).includes("A+"), "audit : synthèse affichée");
   for (const t of ["E-mail", "DNS", "Site et connexion", "Plan"]) { await au.click("button[role=tab]:has-text('" + t + "')"); }
   ok((await au.textContent("body")).includes("Publier un DMARC"), "audit : onglets parcourus jusqu'au plan d'action");

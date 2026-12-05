@@ -47,7 +47,7 @@
       p.appendChild(el("div", { class: "lec" }, [O2.masque])); p.appendChild(el("p", { class: "small" }, [O2.sources]));
     } else {
       p.appendChild(el("div", { class: "cl" }, A.plan.map(function (a) { return el("div", { class: "st" }, [tag(a[3], a[0] + " · " + (a[3] === "bad" ? "Prioritaire" : a[3] === "warn" ? "Ensuite" : "Plus tard")), el("h3", {}, [a[1]]), el("p", {}, [a[2]])]); })));
-      p.appendChild(el("div", { class: "lec" }, ["À valider avec le prestataire de messagerie de Mélia. Ces actions ne coûtent en général rien d'autre que du temps."]));
+      p.appendChild(el("div", { class: "lec" }, ["À valider avec le prestataire de messagerie de Granuval. Ces actions ne coûtent en général rien d'autre que du temps."]));
     }
     return p;
   }
@@ -55,7 +55,7 @@
     var A = g.AUDIT, root = el("div", { class: "audit" });
     if (!A) { root.appendChild(el("p", {}, ["Le relevé de l'audit n'est pas disponible dans cette version."])); return root; }
     var isOs = !!(A.osint && start && /^o(syn|plan|[a-z])$/.test(start));
-    root.appendChild(el("p", { class: "au-ban" }, [isOs ? "Repérage public du " + A.osint.date + " pour " + A.domaine + ", réalisé avec l'accord de Mélia. Des informations déjà publiques, pas des failles. Ne pas partager hors de la séance." : "Relevé du " + A.date + " pour " + A.domaine + ", réalisé avec l'accord de Mélia. Des réglages à améliorer, pas des fautes. Ne pas partager hors de la séance."]));
+    root.appendChild(el("p", { class: "au-ban" }, [isOs ? "Repérage public du " + A.osint.date + " pour " + A.domaine + ", réalisé avec l'accord de Granuval. Des informations déjà publiques, pas des failles. Ne pas partager hors de la séance." : "Relevé du " + A.date + " pour " + A.domaine + ", réalisé avec l'accord de Granuval. Des réglages à améliorer, pas des fautes. Ne pas partager hors de la séance."]));
     var nav = el("div", { class: "aut-nav", role: "tablist" }), body = el("div");
     function show(id) { while (body.firstChild) body.removeChild(body.firstChild); body.appendChild(panel(id, A)); Array.prototype.forEach.call(nav.children, function (b) { b.setAttribute("aria-selected", b.getAttribute("data-t") === id ? "true" : "false"); }); }
     var TABS = isOs ? [["osyn", "Synthèse"]].concat(A.osint.tabs.filter(function (x) { return x.id !== "ou"; }).map(function (x) { return [x.id, x.label]; })).concat([["oplan", "Plan d'action"]]) : TAB;
