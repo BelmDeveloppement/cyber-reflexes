@@ -435,7 +435,7 @@
   function pubAudit() { var sid = window.crAnimSid; if (!sid || !window.AUDIT) return; var b = new Bus(sid, function () {}); b.pub(topic(sid, "a"), { k: "A", aud: window.AUDIT, tab: launchTab || null }); }
   function viewAudit() {
     var am = /[#?&]anim=1/.test(location.hash), sm = /[#?&]s=([^&]+)/.exec(location.hash); if (am && sm) window.crAnimSid = decodeURIComponent(sm[1]);
-    var qm = /[#?&]tab=([^&]+)/.exec(location.hash); if (qm) launchTab = decodeURIComponent(qm[1]); pubAudit();
+    var qm = /[#?&]tab=([^&]+)/.exec(location.hash); if (qm) launchTab = decodeURIComponent(qm[1]);
     root.appendChild(h("div", { class: "bar" }, h("b", {}, "Jeu 23 · Relevé de l'audit"), h("a", { href: "#/" }, "Accueil")));
     root.appendChild(h("main", { class: "wide" }, h("h1", {}, "Audit en direct de granuval.example"), AuditLaunch(), h("p", {}, h("button", { onclick: function () { openAudit("osyn"); } }, "🔎 Repérage public (OSINT)"))));
   }
