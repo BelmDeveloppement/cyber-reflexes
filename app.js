@@ -459,7 +459,7 @@
       if (!S) { m.appendChild(h("h1", {}, "En attente de la partie")); m.appendChild(h("p", {}, "Ouvrez la tour dans ce même navigateur, puis revenez sur cet onglet.")); return; }
       var t = S.cur ? task(S.cur) : null, tt = teamsOf(S);
       if (t) {
-        m.appendChild(h("p", { class: "small" }, t.id + (S.phase === "open" ? " · question en cours" : " · corrigé"))); m.appendChild(h("h1", {}, t.titre));
+        m.appendChild(h("p", { class: "small" }, (C.numeroQuestion(t.id) ? "Q" + C.numeroQuestion(t.id) : t.id) + (S.phase === "open" ? " · question en cours" : " · corrigé"))); m.appendChild(h("h1", {}, t.titre));
         if (t.enonce && !t.carte && !t.liens) m.appendChild(h("p", { class: "lead" }, t.enonce));
         var a = S.ans[t.id] || {}, n = Object.keys(a).length, np = Object.keys(S.pl).length;
         if (S.phase === "open" && !t.sondage) m.appendChild(h("div", { class: "card" }, h("h2", {}, n + " réponse(s) sur " + np + " joueur(s)"), h("p", { class: "small" }, "Les résultats s'affichent à la correction.")));
