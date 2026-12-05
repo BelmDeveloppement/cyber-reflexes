@@ -314,13 +314,13 @@
 
   // ───────── Tour de contrôle (animateur)
   function viewTour() {
-    var sid = sidFrom(), key = "cr_hote_" + sid;
+    var sid = sidFrom(), key = "cr_hote_" + sid; window.crTourSid = sid;
     var S = lsGet(key, null) || { v: 0, cur: null, phase: "idle", rev: {}, ans: {}, pl: {}, res: {}, auto: true, al: {}, rst: 0 };
     var slide = { last: null, at: 0, ntfy: false, pending: null, tests: 0 }, bus, proj = false, t0 = Date.now();
     var root2 = h("div"); root.appendChild(root2);
     function save() { lsSet(key, S); }
     function teams() { return teamsOf(S); }
-    function pubState() { S.v++; var t = S.cur ? task(S.cur) : null; var m = { v: S.v, i: uid(), task: S.cur, phase: S.phase, rst: S.rst || 0, teams: teams().map(function (x) { return { id: x.id, pts: x.pts, n: x.n, j: x.j, acc: { rg: x.acc.rg, ai: x.acc.ai, total: x.acc.total } }; }), reveal: S.phase === "revealed" && S.cur && S.res[S.cur] ? { t: S.cur, key: S.res[S.cur].key, avg: S.res[S.cur].avg } : null, ts: Date.now() }; save(); bus.pub(topic(sid, "h"), m); }
+    function pubState() { S.v++; var t = S.cur ? task(S.cur) : null; var m = { v: S.v, i: uid(), task: S.cur, phase: S.phase, rst: S.rst || 0, teams: teams().map(function (x) { return { id: x.id, pts: x.pts, n: x.n, j: x.j, acc: { rg: x.acc.rg, ai: x.acc.ai, total: x.acc.total } }; }), reveal: S.phase === "revealed" && S.cur && S.res[S.cur] ? { t: S.cur, key: S.res[S.cur].key, avg: S.res[S.cur].avg } : null, ts: Date.now(), ans: (S.cur && S.ans[S.cur]) || {}, np: Object.keys(S.pl).length }; save(); bus.pub(topic(sid, "h"), m); }
     function canon(p, n, tm) { S.al = S.al || {}; if (S.al[p]) return S.al[p]; var key = String(n || "").trim().toLowerCase() + "|" + tm; for (var q in S.pl) if (q !== p && String(S.pl[q].n || "").trim().toLowerCase() + "|" + S.pl[q].tm === key) { S.al[p] = q; return q; } return p; }
     function onR(o) { var m; try { m = JSON.parse(o.m); } catch (e) { return; } if (!m || !m.p) return; m.p = canon(m.p, m.n, m.tm); var ch = false; if (!S.pl[m.p] || S.pl[m.p].n !== m.n || S.pl[m.p].tm !== m.tm) { S.pl[m.p] = { n: m.n, tm: m.tm }; ch = true; } if (m.k === "A" && m.t && !S.res[m.t]) { S.ans[m.t] = S.ans[m.t] || {}; S.ans[m.t][m.p] = m.a; S.ins = S.ins || {}; S.ins[m.t] = S.ins[m.t] || {}; S.ins[m.t][m.p] = m.i || []; ch = true; } if (ch) { save(); draw(); } if (m.k === "RS") { pubState(); } }
     function applySlide(g) {
@@ -429,15 +429,17 @@
     box.appendChild(h("p", {}, "Contrôles passifs et actifs, réalisés avec l'accord du propriétaire du domaine. Lancez l'audit : les résultats s'affichent à la fin."));
     var list = h("ul", { class: "small", "aria-live": "polite" }), go = h("button", { class: "pri" }, "▶ Lancer l'audit");
     var steps = ["Messagerie : SPF, DKIM, DMARC", "DNS : CAA, MTA-STS, hébergeur", "Certificat et chiffrement (SSL Labs)", "En-têtes de sécurité du site (MDN Observatory)", "Synthèse et plan d'action"];
-    go.onclick = function () { go.disabled = true; var i = 0; (function nx() { if (i < steps.length) { list.appendChild(h("li", {}, "✓ " + steps[i])); i++; setTimeout(nx, 700); } else { launched = true; clear(box); box.appendChild(h("h2", {}, "🔎 Résultats de l'audit")); box.appendChild(AuditView()); box.appendChild(h("p", {}, lockBtn())); } })(); };
+    go.onclick = function () { go.disabled = true; var i = 0; (function nx() { if (i < steps.length) { list.appendChild(h("li", {}, "✓ " + steps[i])); i++; setTimeout(nx, 700); } else { launched = true; pubAudit(); clear(box); box.appendChild(h("h2", {}, "🔎 Résultats de l'audit")); box.appendChild(AuditView()); box.appendChild(h("p", {}, lockBtn())); } })(); };
     box.appendChild(list); box.appendChild(go); return box;
   }
+  function pubAudit() { var sid = window.crAnimSid; if (!sid || !window.AUDIT) return; var b = new Bus(sid, function () {}); b.pub(topic(sid, "a"), { k: "A", aud: window.AUDIT, tab: launchTab || null }); }
   function viewAudit() {
-    var qm = /[#?&]tab=([^&]+)/.exec(location.hash); if (qm) launchTab = decodeURIComponent(qm[1]);
+    var am = /[#?&]anim=1/.test(location.hash), sm = /[#?&]s=([^&]+)/.exec(location.hash); if (am && sm) window.crAnimSid = decodeURIComponent(sm[1]);
+    var qm = /[#?&]tab=([^&]+)/.exec(location.hash); if (qm) launchTab = decodeURIComponent(qm[1]); pubAudit();
     root.appendChild(h("div", { class: "bar" }, h("b", {}, "Jeu 23 · Relevé de l'audit"), h("a", { href: "#/" }, "Accueil")));
     root.appendChild(h("main", { class: "wide" }, h("h1", {}, "Audit en direct de granuval.example"), AuditLaunch(), h("p", {}, h("button", { onclick: function () { openAudit("osyn"); } }, "🔎 Repérage public (OSINT)"))));
   }
-  function openAudit(tab) { var url = location.href.split("#")[0] + "#/audit" + (typeof tab === "string" ? "?tab=" + encodeURIComponent(tab) : ""); window.open(url, "_blank"); }
+  function openAudit(tab) { var qa = []; if (typeof tab === "string") qa.push("tab=" + encodeURIComponent(tab)); if (window.crTourSid) qa.push("s=" + encodeURIComponent(window.crTourSid), "anim=1"); var url = location.href.split("#")[0] + "#/audit" + (qa.length ? "?" + qa.join("&") : ""); window.open(url, "_blank"); }
   // ───────── Code animateur : protège la tour et l'écran projeté (empreinte PBKDF2 dans animateur.json, jamais le code)
   function animOk() { try { return sessionStorage.getItem("cr_an") === "1"; } catch (e) { return false; } }
   function animGate(next) {
@@ -450,25 +452,25 @@
     root.appendChild(h("main", {}, h("h1", {}, "Espace animateur"), h("div", { class: "card" }, h("p", {}, "Cette page est réservée à l'animateur. Saisissez le code animateur."), h("p", {}, inp, " ", b), msg), h("p", { class: "small" }, h("a", { href: "#/j" }, "Je suis joueur : rejoindre la séance"))));
   }
   function viewEcran() {
-    var sid = sidFrom(), key = "cr_hote_" + sid, box = h("div"), remote = null; root.appendChild(box);
-    function remoteS(m) { return { v: m.v, cur: m.task, phase: m.phase, ans: {}, pl: {}, res: {}, tc: m.teams || [], remote: true }; }
+    var sid = sidFrom(), key = "cr_hote_" + sid, box = h("div"), remote = null, remoteAud = null; root.appendChild(box);
+    function remoteS(m) { var pl = {}, a = {}; for (var i = 0; i < (m.np || 0); i++) pl["j" + i] = {}; if (m.task) a[m.task] = m.ans || {}; return { v: m.v, cur: m.task, phase: m.phase, ans: a, pl: pl, res: {}, tc: m.teams || [], remote: true }; }
     function draw() {
       var S = lsGet(key, null); if (remote && (!S || remote.v > S.v)) S = remoteS(remote); clear(box);
       var qn3 = S && S.cur ? C.numeroQuestion(S.cur) : null, sl3 = S && S.cur ? slideOf(S.cur) : null;
       box.appendChild(h("div", { class: "bar" }, h("b", {}, "Écran projeté · séance " + sid + (qn3 ? " · Question " + qn3 : "") + (sl3 ? " · Diapo " + sl3 : "")), h("span", { class: "small" }, "Lecture seule · à partager dans Teams")));
-      var m = h("main", { class: "wide proj ecran" }); box.appendChild(m);
+      var m = h("main", { class: "wide proj ecran" }); box.appendChild(m); if (remoteAud) m.appendChild(h("div", { class: "card" }, h("h2", {}, "Relevé de l'audit"), AuditView(remoteAud.tab || null)));
       if (!S) { m.appendChild(h("h1", {}, "En attente de la partie")); m.appendChild(h("p", {}, "Ouvrez la tour dans ce même navigateur, puis revenez sur cet onglet.")); return; }
       var t = S.cur ? task(S.cur) : null, tt = S.tc || teamsOf(S);
       if (t) {
         m.appendChild(h("p", { class: "small" }, (C.numeroQuestion(t.id) ? "Q" + C.numeroQuestion(t.id) : t.id) + (S.phase === "open" ? " · question en cours" : " · corrigé"))); m.appendChild(h("h1", {}, t.titre));
         if (t.enonce && !t.carte && !t.liens) m.appendChild(h("p", { class: "lead" }, t.enonce));
         var a = S.ans[t.id] || {}, n = Object.keys(a).length, np = Object.keys(S.pl).length;
-        if (S.remote && S.phase === "open" && !t.sondage) m.appendChild(h("div", { class: "card" }, h("p", {}, "Question en cours : les réponses seront affichées à la correction."))); else if (S.phase === "open" && !t.sondage) m.appendChild(h("div", { class: "card" }, h("h2", {}, n + " réponse(s) sur " + np + " joueur(s)"), h("p", { class: "small" }, "Les résultats s'affichent à la correction.")));
-        else m.appendChild(h("div", { class: "card" }, S.remote ? h("p", {}, "Le détail des réponses reste sur la tour de contrôle.") : distOf(S, t, true)));
+        if (S.phase === "open" && !t.sondage) m.appendChild(h("div", { class: "card" }, h("h2", {}, n + " réponse(s) sur " + np + " joueur(s)"), h("p", { class: "small" }, "Les résultats s'affichent à la correction.")));
+        else m.appendChild(h("div", { class: "card" }, distOf(S, t, true)));
       } else m.appendChild(h("h1", {}, "Jeu 23 · Réflexes"));
       if (S.phase !== "open" || !t) { m.appendChild(h("h2", {}, "Classement des équipes")); m.appendChild(Classement(tt)); tt.forEach(function (x) { var e = C.equipes.filter(function (q) { return q.id === x.id; })[0]; if (x.n) m.appendChild(h("div", { class: "card" }, h("h3", {}, e.s + " " + e.n), Jauges(x.j), h("p", {}, "Compte : " + euro(x.acc.total)))); }); }
     }
-    loadKeys().then(function () { var rb = new Bus(sid, function () {}); rb.sub(topic(sid, "h"), function (o) { var m; try { m = JSON.parse(o.m); } catch (e) { return; } if (m && (!remote || m.v >= remote.v)) { remote = m; draw(); } }, 0); draw(); window.addEventListener("storage", draw); setInterval(draw, 1500); });
+    loadKeys().then(function () { var rb = new Bus(sid, function () {}); rb.sub(topic(sid, "a"), function (o) { var m; try { m = JSON.parse(o.m); } catch (e) { return; } if (m && m.aud) { remoteAud = m; window.AUDIT = m.aud; draw(); } }, 0); rb.sub(topic(sid, "h"), function (o) { var m; try { m = JSON.parse(o.m); } catch (e) { return; } if (m && (!remote || m.v >= remote.v)) { remote = m; draw(); } }, 0); draw(); window.addEventListener("storage", draw); setInterval(draw, 1500); });
   }
   function viewHome() {
     root.appendChild(h("main", {}, h("h1", {}, "Jeu 23 · " + C.titre), h("p", {}, "Cybersécurité du quotidien : phishing, urgences, bons réflexes. " + C.sousTitre + "."), h("div", { class: "card" }, h("p", {}, h("a", { class: "btn pri", href: "#/j" }, "Je rejoins la séance depuis mon PC")), h("p", { class: "small" }, "PC d\u0027abord. Le téléphone ne sert qu\u0027en secours."), h("p", {}, h("a", { class: "btn", href: "#/solo" }, "M'entraîner seul(e)")), h("p", {}, h("a", { class: "btn", href: "#/regles" }, "Règles du jeu")), h("p", {}, h("a", { class: "btn", href: "#/audit" }, "Relevé de l'audit de granuval.example")), h("p", {}, h("a", { class: "btn", href: "#/outils" }, "Boîte à outils web"))), h("p", { class: "small" }, "Animateur : ", h("a", { href: "#/tour" }, "ouvrir la tour de contrôle"), " · © 2026 SAS BELM DEVELOPPEMENT. Tous droits réservés.")));
