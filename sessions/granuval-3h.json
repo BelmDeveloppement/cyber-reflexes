@@ -2,5 +2,9 @@
   "nom": "Granuval (3h) : état de la menace + prévention, avec cas réels et surface d'exposition Granuval",
   "scenario1": 2,
   "scenario2": 0,
-  "complements": ["B4", "B7"]
+  "complements": [
+    "B2b",
+    "B4",
+    "B7"
+  ]
 }

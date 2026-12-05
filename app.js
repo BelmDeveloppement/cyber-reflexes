@@ -489,6 +489,11 @@
         if (t.bloc === "B2b" || t.bloc === "B4" || t.bloc === "B5" || t.bloc === "B7") return comp.indexOf(t.bloc) !== -1;
         return true;
       });
+      // Numéros de Question issus de la fabrication du PowerPoint (source unique) : même fichier que le support.
+      var nm = decodeURIComponent(m[1]);
+      return fetch("sessions/" + nm + ".numeros.json", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (map) {
+        if (map) C.numeroQuestion = function (id) { return map[id] || null; };
+      }).catch(function () {});
     }).catch(function () {});
   }
   var cleanup = [];
