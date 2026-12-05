@@ -450,24 +450,25 @@
     root.appendChild(h("main", {}, h("h1", {}, "Espace animateur"), h("div", { class: "card" }, h("p", {}, "Cette page est réservée à l'animateur. Saisissez le code animateur."), h("p", {}, inp, " ", b), msg), h("p", { class: "small" }, h("a", { href: "#/j" }, "Je suis joueur : rejoindre la séance"))));
   }
   function viewEcran() {
-    var sid = sidFrom(), key = "cr_hote_" + sid, box = h("div"); root.appendChild(box);
+    var sid = sidFrom(), key = "cr_hote_" + sid, box = h("div"), remote = null; root.appendChild(box);
+    function remoteS(m) { return { v: m.v, cur: m.task, phase: m.phase, ans: {}, pl: {}, res: {}, tc: m.teams || [], remote: true }; }
     function draw() {
-      var S = lsGet(key, null); clear(box);
+      var S = lsGet(key, null); if (remote && (!S || remote.v > S.v)) S = remoteS(remote); clear(box);
       var qn3 = S && S.cur ? C.numeroQuestion(S.cur) : null, sl3 = S && S.cur ? slideOf(S.cur) : null;
       box.appendChild(h("div", { class: "bar" }, h("b", {}, "Écran projeté · séance " + sid + (qn3 ? " · Question " + qn3 : "") + (sl3 ? " · Diapo " + sl3 : "")), h("span", { class: "small" }, "Lecture seule · à partager dans Teams")));
       var m = h("main", { class: "wide proj ecran" }); box.appendChild(m);
       if (!S) { m.appendChild(h("h1", {}, "En attente de la partie")); m.appendChild(h("p", {}, "Ouvrez la tour dans ce même navigateur, puis revenez sur cet onglet.")); return; }
-      var t = S.cur ? task(S.cur) : null, tt = teamsOf(S);
+      var t = S.cur ? task(S.cur) : null, tt = S.tc || teamsOf(S);
       if (t) {
         m.appendChild(h("p", { class: "small" }, (C.numeroQuestion(t.id) ? "Q" + C.numeroQuestion(t.id) : t.id) + (S.phase === "open" ? " · question en cours" : " · corrigé"))); m.appendChild(h("h1", {}, t.titre));
         if (t.enonce && !t.carte && !t.liens) m.appendChild(h("p", { class: "lead" }, t.enonce));
         var a = S.ans[t.id] || {}, n = Object.keys(a).length, np = Object.keys(S.pl).length;
-        if (S.phase === "open" && !t.sondage) m.appendChild(h("div", { class: "card" }, h("h2", {}, n + " réponse(s) sur " + np + " joueur(s)"), h("p", { class: "small" }, "Les résultats s'affichent à la correction.")));
-        else m.appendChild(h("div", { class: "card" }, distOf(S, t, true)));
+        if (S.remote && S.phase === "open" && !t.sondage) m.appendChild(h("div", { class: "card" }, h("p", {}, "Question en cours : les réponses seront affichées à la correction."))); else if (S.phase === "open" && !t.sondage) m.appendChild(h("div", { class: "card" }, h("h2", {}, n + " réponse(s) sur " + np + " joueur(s)"), h("p", { class: "small" }, "Les résultats s'affichent à la correction.")));
+        else m.appendChild(h("div", { class: "card" }, S.remote ? h("p", {}, "Le détail des réponses reste sur la tour de contrôle.") : distOf(S, t, true)));
       } else m.appendChild(h("h1", {}, "Jeu 23 · Réflexes"));
       if (S.phase !== "open" || !t) { m.appendChild(h("h2", {}, "Classement des équipes")); m.appendChild(Classement(tt)); tt.forEach(function (x) { var e = C.equipes.filter(function (q) { return q.id === x.id; })[0]; if (x.n) m.appendChild(h("div", { class: "card" }, h("h3", {}, e.s + " " + e.n), Jauges(x.j), h("p", {}, "Compte : " + euro(x.acc.total)))); }); }
     }
-    loadKeys().then(function () { draw(); window.addEventListener("storage", draw); setInterval(draw, 1500); });
+    loadKeys().then(function () { var rb = new Bus(sid, function () {}); rb.sub(topic(sid, "h"), function (o) { var m; try { m = JSON.parse(o.m); } catch (e) { return; } if (m && (!remote || m.v >= remote.v)) { remote = m; draw(); } }, 0); draw(); window.addEventListener("storage", draw); setInterval(draw, 1500); });
   }
   function viewHome() {
     root.appendChild(h("main", {}, h("h1", {}, "Jeu 23 · " + C.titre), h("p", {}, "Cybersécurité du quotidien : phishing, urgences, bons réflexes. " + C.sousTitre + "."), h("div", { class: "card" }, h("p", {}, h("a", { class: "btn pri", href: "#/j" }, "Je rejoins la séance depuis mon PC")), h("p", { class: "small" }, "PC d\u0027abord. Le téléphone ne sert qu\u0027en secours."), h("p", {}, h("a", { class: "btn", href: "#/solo" }, "M'entraîner seul(e)")), h("p", {}, h("a", { class: "btn", href: "#/regles" }, "Règles du jeu")), h("p", {}, h("a", { class: "btn", href: "#/audit" }, "Relevé de l'audit de granuval.example")), h("p", {}, h("a", { class: "btn", href: "#/outils" }, "Boîte à outils web"))), h("p", { class: "small" }, "Animateur : ", h("a", { href: "#/tour" }, "ouvrir la tour de contrôle"), " · © 2026 SAS BELM DEVELOPPEMENT. Tous droits réservés.")));
