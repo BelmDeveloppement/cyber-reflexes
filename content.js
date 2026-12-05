@@ -67,7 +67,7 @@
 
   // ───────── Bloc 3 · Situations du quotidien
   add({ id: "Q1", bloc: "B3", titre: "Le mot de passe le plus robuste", type: "single", but: "Choisir la longueur et le sens plutôt que les symboles. (Ne tapez jamais un vrai mot de passe dans cette application.)", enonce: "Quel mot de passe est le plus robuste ? (Exemples fictifs.)",
-    options: O(["Granules2026!", "Melia-1987", "Le pellet brûle mieux que le fioul en hiver 2026", "P@ssw0rd!"]) });
+    options: O(["Granules2026!", "Granuval-1987", "Le pellet brûle mieux que le fioul en hiver 2026", "P@ssw0rd!"]) });
   add({ id: "Q2", bloc: "B3", titre: "Le second facteur", type: "single", but: "Distinguer les seconds facteurs qui résistent à l'hameçonnage de ceux qui n'y résistent pas.", enonce: "Lequel de ces seconds facteurs résiste le mieux à l'hameçonnage ?",
     options: O(["Un code reçu par SMS", "Un code généré par une application", "Une clé de sécurité physique (FIDO2)", "Une question secrète"]) });
   add({ id: "Q3", bloc: "B3", titre: "Le Wi-Fi de l'hôtel", type: "single", but: "Garder la main sur son réseau en déplacement.", enonce: "À l'hôtel, le Wi-Fi vous demande d'installer un « certificat de sécurité » pour vous connecter. Que faites-vous ?",
@@ -76,8 +76,6 @@
     options: O(["Verrouiller l'écran dès que je m'éloigne", "Envoyer mes dossiers sur ma messagerie personnelle pour travailler plus vite", "Utiliser les outils et l'accès à distance fournis par l'entreprise", "Laisser mes enfants utiliser mon poste professionnel", "Installer les mises à jour quand elles sont proposées", "Me connecter au Wi-Fi d'un voisin pour aller plus vite"]) });
   add({ id: "Q5", bloc: "B3", titre: "Que coller dans un assistant IA public ?", type: "form", ia: true, but: "Décider en quelques secondes ce qui peut sortir de l'entreprise vers un outil public.", enonce: "Pour chaque contenu, dites si vous pouvez le coller tel quel dans un assistant IA public.",
     champs: [{ id: "a", l: "Le texte d'un message suspect fictif fourni par la formation", o: [{ id: "o", t: "Oui" }, { id: "n", t: "Non" }, { id: "a", t: "Seulement anonymisé" }] }, { id: "b", l: "La liste de vos clients avec leurs RIB", o: [{ id: "o", t: "Oui" }, { id: "n", t: "Non" }, { id: "a", t: "Seulement anonymisé" }] }, { id: "c", l: "Le CV d'un candidat reçu hier", o: [{ id: "o", t: "Oui" }, { id: "n", t: "Non" }, { id: "a", t: "Seulement anonymisé" }] }, { id: "d", l: "Un paragraphe de la page publique de votre site internet", o: [{ id: "o", t: "Oui" }, { id: "n", t: "Non" }, { id: "a", t: "Seulement anonymisé" }] }] });
-  add({ id: "Q6", bloc: "B3", titre: "Ce qu'un attaquant lit sur Mélia", type: "form", osint: true, but: "Voir ce que n'importe qui peut apprendre d'une entreprise en cinq minutes, uniquement par sa page publique.", enonce: "Ouvrez melia.green (page d'accueil seulement, sans rien saisir). Qu'y trouvez-vous ?",
-    champs: [{ id: "a", l: "Des offres d'emploi publiées", o: [{ id: "o", t: "Oui" }, { id: "n", t: "Non" }] }, { id: "b", l: "Les sites de production évoqués", o: [{ id: "o", t: "Oui" }, { id: "n", t: "Non" }] }, { id: "c", l: "Le soutien d'un financeur public cité", o: [{ id: "o", t: "Oui" }, { id: "n", t: "Non" }] }, { id: "d", l: "Un organigramme avec les noms de chaque salarié", o: [{ id: "o", t: "Oui" }, { id: "n", t: "Non" }] }] });
   add({ id: "Q7", bloc: "B3", titre: "La porte badgée", type: "single", but: "Garder les portes aussi sûres que les mots de passe.", enonce: "Un inconnu en gilet « maintenance » attend derrière vous devant la porte badgée, les bras chargés. Que faites-vous ?",
     options: O(["Je lui tiens la porte", "Je lui demande de passer son badge ou de passer par l'accueil", "Je badge et je le laisse passer en premier", "Je lui demande son nom et je le laisse passer"]) });
   add({ id: "Q8", bloc: "B3", titre: "La règle des sauvegardes", type: "single", but: "Savoir quelle sauvegarde sauve vraiment après un rançongiciel.", enonce: "Que signifie la règle de sauvegarde « 3-2-1 » ?",
@@ -149,20 +147,20 @@
   scene2("S8b", "16 h 45", "J'ai saisi mon mot de passe", ["d", "p"], { type: "single", but: "Agir tout de suite si l'on a saisi un mot de passe sur une fausse page.", enonce: "Après un « lien de partage », vous avez saisi votre mot de passe sur une page qui ressemblait à celle de Microsoft. La page s'est fermée. Que faites-vous ?",
     options: O(["Je ne dis rien et je changerai mon mot de passe plus tard", "J'attends de voir si quelque chose se passe", "Je change mon mot de passe mais je n'en parle à personne", "Je change mon mot de passe immédiatement et je préviens l'informatique"]) });
 
-  // ───────── Annexe : situations inspirées de l'activité de Mélia (à valider avec leur direction avant usage)
-  add({ id: "M1", bloc: "B7", titre: "Le partenaire de collecte (à valider avec Mélia)", type: "single", but: "Vérifier une demande de signature ou de paiement liée à un partenaire.", enonce: "Situation fictive inspirée d'une entreprise qui valorise des déchets verts. Un partenaire de collecte vous envoie un contrat de renouvellement « à signer aujourd'hui » via un lien de signature électronique, d'une adresse légèrement différente de l'habituelle. Que faites-vous ?",
+  // ───────── Annexe : situations inspirées de l'activité de Granuval (à valider avec leur direction avant usage)
+  add({ id: "M1", bloc: "B7", titre: "Le partenaire de collecte (à valider avec Granuval)", type: "single", but: "Vérifier une demande de signature ou de paiement liée à un partenaire.", enonce: "Situation fictive inspirée d'une entreprise qui valorise des déchets verts. Un partenaire de collecte vous envoie un contrat de renouvellement « à signer aujourd'hui » via un lien de signature électronique, d'une adresse légèrement différente de l'habituelle. Que faites-vous ?",
     options: O(["Ne pas cliquer, appeler le partenaire au numéro de votre base", "Signer tout de suite, le partenaire est connu", "Transférer le message à un collègue pour qu'il signe", "Répondre au message pour demander un délai"]) });
-  add({ id: "M2", bloc: "B7", titre: "La fausse subvention (à valider avec Mélia)", type: "single", but: "Se méfier d'une aide annoncée qui réclame de l'argent d'abord.", enonce: "Situation fictive. Un message se présentant comme un organisme de soutien à l'innovation annonce une subvention accordée, et demande des « frais de dossier » et votre RIB sous 48 heures. Que faites-vous ?",
+  add({ id: "M2", bloc: "B7", titre: "La fausse subvention (à valider avec Granuval)", type: "single", but: "Se méfier d'une aide annoncée qui réclame de l'argent d'abord.", enonce: "Situation fictive. Un message se présentant comme un organisme de soutien à l'innovation annonce une subvention accordée, et demande des « frais de dossier » et votre RIB sous 48 heures. Que faites-vous ?",
     options: O(["Payer les frais, une subvention vaut bien cela", "Chercher l'organisme sur son site officiel et appeler son numéro public", "Envoyer le RIB seul, sans payer", "Répondre pour demander plus de détails"]) });
-  add({ id: "M3", bloc: "B7", titre: "Ce que révèle l'audit, au-delà de melia.green", type: "form", sondage: true, but: "Passer du relevé technique d'un seul domaine à une grille transposable à n'importe quelle entreprise.", enonce: "Reprenez les résultats de l'audit passif et actif de melia.green vus en ouverture de séance. Pour chaque point, dites s'il s'agit à vos yeux d'un point fort ou d'un point à améliorer, pour Mélia comme pour toute entreprise.",
+  add({ id: "M3", bloc: "B7", titre: "Ce que révèle l'audit, au-delà de melia.green", type: "form", sondage: true, but: "Passer du relevé technique d'un seul domaine à une grille transposable à n'importe quelle entreprise.", enonce: "Reprenez les résultats de l'audit passif et actif de melia.green vus en ouverture de séance. Pour chaque point, dites s'il s'agit à vos yeux d'un point fort ou d'un point à améliorer, pour Granuval comme pour toute entreprise.",
     champs: [{ id: "a", l: "Authentification de la messagerie (SPF, DKIM, DMARC)", o: [{ id: "f", t: "Point fort" }, { id: "a", t: "À améliorer" }, { id: "d", t: "Je ne sais pas" }] }, { id: "b", l: "Configuration DNS (CAA, MTA-STS, hébergeur)", o: [{ id: "f", t: "Point fort" }, { id: "a", t: "À améliorer" }, { id: "d", t: "Je ne sais pas" }] }, { id: "c", l: "Certificat et chiffrement du site (SSL Labs)", o: [{ id: "f", t: "Point fort" }, { id: "a", t: "À améliorer" }, { id: "d", t: "Je ne sais pas" }] }, { id: "d", l: "En-têtes de sécurité du site (MDN Observatory)", o: [{ id: "f", t: "Point fort" }, { id: "a", t: "À améliorer" }, { id: "d", t: "Je ne sais pas" }] }] });
 
   g.CR = {
-    numero: 23, titre: "Réflexes", sousTitre: "Lundi chez Granuval", adresse: "https://belmdeveloppement.github.io/cyber-reflexes/", sid: "MELIA7K3Q9X", prefixe: "ac",
+    numero: 23, titre: "Réflexes", sousTitre: "Lundi chez Granuval", adresse: "https://belmdeveloppement.github.io/cyber-reflexes/", sid: "GRAN7K3Q9X", prefixe: "ac",
     relais: "wss://cpro-relay.belmdeveloppement.workers.dev", relaisHttp: "https://cpro-relay.belmdeveloppement.workers.dev", ntfy: "https://ntfy.sh",
     equipes: [{ id: "A", n: "Équipe A (jeton bleu)", s: "●" }, { id: "B", n: "Équipe B (jeton vert)", s: "▲" }, { id: "C", n: "Équipe C (jeton orange)", s: "■" }, { id: "D", n: "Équipe D (jeton rouge)", s: "◆" }, { id: "E", n: "Équipe E (jeton rose)", s: "★" }],
     jauges: [{ id: "a", n: "Argent", s: "●" }, { id: "p", n: "Production", s: "▲" }, { id: "d", n: "Données", s: "■" }, { id: "c", n: "Confiance", s: "◆" }],
-    blocs: { B0: "Ouverture", B8: "Audit en direct", B9: "Repérage public", B1: "Pourquoi et comment", B2a: "Phishing — cœur", B2b: "Phishing — complément", B3: "Quotidien", B4: "Cas réels", B5: "Boîte à outils", B6: "Bilan", B7: "Annexe Mélia (à valider)", J: "Jeu 23", J2: "Jeu 23 · manche 2" },
+    blocs: { B0: "Ouverture", B8: "Audit en direct", B9: "Repérage public", B1: "Pourquoi et comment", B2a: "Phishing — cœur", B2b: "Phishing — complément", B3: "Quotidien", B4: "Cas réels", B5: "Boîte à outils", B6: "Bilan", B7: "Annexe Granuval (à valider)", J: "Jeu 23", J2: "Jeu 23 · manche 2" },
     // Durées prévisionnelles par bloc (estimation à vérifier en situation réelle, jamais chronométrée — voir claude/proposition-modularite-duree-jeu23.md).
     // "obligatoire" = toujours inclus, quelle que soit la durée de la séance (3h à 7h). "socle" = inclus par défaut. "complement" = activable selon la durée commandée.
     catalogue: [
@@ -176,7 +174,7 @@
       { bloc: "B4", nom: "Cas réels", duree: 18, niveau: "complement" },
       { bloc: "B5", nom: "Boîte à outils", duree: 15, niveau: "complement" },
       { bloc: "B6", nom: "Bilan", duree: 15, niveau: "socle" },
-      { bloc: "B7", nom: "Annexe Mélia (si applicable au client)", duree: 13, niveau: "complement" },
+      { bloc: "B7", nom: "Annexe Granuval (si applicable au client)", duree: 13, niveau: "complement" },
       { bloc: "J", nom: "Scénario · manche 1 (par scène)", duree: 7, parScene: true, min: 2, max: 8, niveau: "socle" },
       { bloc: "J2", nom: "Scénario · manche 2 (par scène)", duree: 6, parScene: true, min: 0, max: 8, niveau: "complement" }
     ],
@@ -186,7 +184,7 @@
     // Jeu 23 reste « Jeu 23 » (numéro du jeu, inchangé) ; seule la question affichée est 1, 2, 3…
     ordreQuestions: ["O1", "O2", "AU1", "AU2", "AU2b", "AU3", "AU4", "AU6", "AU5", "F1", "F2", "F3", "F4",
       "OS1", "OS2", "OS3", "OS4", "P1", "P6", "L1", "R1", "P2", "P3", "P4", "P5", "P7", "P8", "H1",
-      "Q1", "Q2", "Q3", "Q4", "Q5", "Q6", "Q7", "Q8", "C1", "C2", "C3", "C4", "C5",
+      "Q1", "Q2", "Q3", "Q4", "Q5", "Q7", "Q8", "C1", "C2", "C3", "C4", "C5",
       "S1", "S2", "S3", "S4", "S5", "S6", "S7", "S8",
       "Z1", "T1", "D1", "Z2", "Z3",
       "S1b", "S2b", "S3b", "S4b", "S5b", "S6b", "S7b", "S8b",
@@ -194,7 +192,7 @@
     numeroQuestion: function (id) { var i = g.CR.ordreQuestions.indexOf(id); return i < 0 ? null : i + 1; }
   };
   g.CR.tasks.forEach(function (t) { if (t.id === "P6") t.carte.pj = "RIB_nouveau.pdf"; if (t.id === "P8") t.carte.pj = "facture_2026-1142.pdf"; });
-  var CODE = { O1:"C",O2:"C",F1:"C",F2:"C",F3:"C",F4:"C",P1:"R",P2:"R",P3:"R",P4:"R",P5:"R",P6:"V",P7:"R",P8:"V",L1:"R",H1:"V",R1:"I",Q1:"A",Q2:"A",Q3:"P",Q4:"P",Q5:"P",Q6:"R",Q7:"P",Q8:"P",C1:"I",C2:"V",C3:"V",C4:"I",C5:"I",
+  var CODE = { O1:"C",O2:"C",F1:"C",F2:"C",F3:"C",F4:"C",P1:"R",P2:"R",P3:"R",P4:"R",P5:"R",P6:"V",P7:"R",P8:"V",L1:"R",H1:"V",R1:"I",Q1:"A",Q2:"A",Q3:"P",Q4:"P",Q5:"P",Q7:"P",Q8:"P",C1:"I",C2:"V",C3:"V",C4:"I",C5:"I",
     AU1:"V",AU2:"V",AU3:"V",AU4:"V",AU5:"P",AU6:"V",S1:"R",S2:"R",S3:"P",S4:"V",S5:"A",S6:"V",S7:"I",S8:"I",S1b:"R",S2b:"R",S3b:"P",S4b:"V",S5b:"A",S6b:"V",S7b:"I",S8b:"I",M1:"V",M2:"V",M3:"C",T1:"C",D1:"C",Z1:"C",Z2:"C",Z3:"C" };
   var IMP = {
     S1: ["Le fournisseur rappelle : Il n'a rien envoyé et demande si vous avez cliqué.", "Que lui répondez-vous, et qui prévenez-vous ensuite ?"],
